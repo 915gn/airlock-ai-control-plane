@@ -1,0 +1,9 @@
+fastapi>=0.110
+uvicorn>=0.27
+pydantic>=2.0
+pyyaml>=6.0
+pytest>=8.0
+# Optional — improves clause-paraphrase checking. Not required; the system
+# detects their absence and falls back to exact checks.
+# transformers>=4.40
+# torch>=2.2

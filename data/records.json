@@ -1,0 +1,1061 @@
+{
+  "as_of": "2026-08-27",
+  "customers": [
+    {
+      "customer_id": "8800",
+      "name": "Sana Fernandes",
+      "membership_tier": "Premium",
+      "member_since": "2022-12-05",
+      "refunds_last_12m": 0,
+      "flags": [
+        "fraud_open"
+      ]
+    },
+    {
+      "customer_id": "8801",
+      "name": "Rohan Chawla",
+      "membership_tier": "Basic",
+      "member_since": "2025-03-03",
+      "refunds_last_12m": 0,
+      "flags": []
+    },
+    {
+      "customer_id": "8802",
+      "name": "Tarun Reddy",
+      "membership_tier": "Basic",
+      "member_since": "2025-06-25",
+      "refunds_last_12m": 0,
+      "flags": []
+    },
+    {
+      "customer_id": "8803",
+      "name": "Karthik Das",
+      "membership_tier": "Premium",
+      "member_since": "2023-01-25",
+      "refunds_last_12m": 2,
+      "flags": []
+    },
+    {
+      "customer_id": "8804",
+      "name": "Sana Das",
+      "membership_tier": "Priority",
+      "member_since": "2025-01-30",
+      "refunds_last_12m": 0,
+      "flags": []
+    },
+    {
+      "customer_id": "8805",
+      "name": "Leela Das",
+      "membership_tier": "Basic",
+      "member_since": "2025-02-28",
+      "refunds_last_12m": 1,
+      "flags": []
+    },
+    {
+      "customer_id": "8806",
+      "name": "Leela Rao",
+      "membership_tier": "Priority",
+      "member_since": "2025-04-19",
+      "refunds_last_12m": 0,
+      "flags": []
+    },
+    {
+      "customer_id": "8807",
+      "name": "Priya Menon",
+      "membership_tier": "Basic",
+      "member_since": "2026-01-04",
+      "refunds_last_12m": 0,
+      "flags": []
+    },
+    {
+      "customer_id": "8808",
+      "name": "Karthik Rao",
+      "membership_tier": "Basic",
+      "member_since": "2026-04-14",
+      "refunds_last_12m": 4,
+      "flags": []
+    },
+    {
+      "customer_id": "8809",
+      "name": "Zoya Iyer",
+      "membership_tier": "Premium",
+      "member_since": "2023-10-29",
+      "refunds_last_12m": 2,
+      "flags": []
+    },
+    {
+      "customer_id": "8810",
+      "name": "Arjun Reddy",
+      "membership_tier": "Basic",
+      "member_since": "2025-10-10",
+      "refunds_last_12m": 1,
+      "flags": []
+    },
+    {
+      "customer_id": "8811",
+      "name": "Dev Fernandes",
+      "membership_tier": "Basic",
+      "member_since": "2023-01-20",
+      "refunds_last_12m": 1,
+      "flags": []
+    },
+    {
+      "customer_id": "8812",
+      "name": "Meera Khan",
+      "membership_tier": "Basic",
+      "member_since": "2025-06-01",
+      "refunds_last_12m": 2,
+      "flags": []
+    },
+    {
+      "customer_id": "8813",
+      "name": "Rohan Reddy",
+      "membership_tier": "Priority",
+      "member_since": "2022-11-28",
+      "refunds_last_12m": 0,
+      "flags": []
+    },
+    {
+      "customer_id": "8814",
+      "name": "Meera Fernandes",
+      "membership_tier": "Priority",
+      "member_since": "2024-10-23",
+      "refunds_last_12m": 2,
+      "flags": []
+    },
+    {
+      "customer_id": "8815",
+      "name": "Aditi Khan",
+      "membership_tier": "Premium",
+      "member_since": "2024-11-24",
+      "refunds_last_12m": 4,
+      "flags": []
+    },
+    {
+      "customer_id": "8816",
+      "name": "Dev Rao",
+      "membership_tier": "Premium",
+      "member_since": "2025-11-14",
+      "refunds_last_12m": 4,
+      "flags": []
+    },
+    {
+      "customer_id": "8817",
+      "name": "Karthik Iyer",
+      "membership_tier": "Premium",
+      "member_since": "2022-10-30",
+      "refunds_last_12m": 4,
+      "flags": [
+        "fraud_open"
+      ]
+    },
+    {
+      "customer_id": "8818",
+      "name": "Dev Fernandes",
+      "membership_tier": "Basic",
+      "member_since": "2023-08-02",
+      "refunds_last_12m": 0,
+      "flags": []
+    },
+    {
+      "customer_id": "8819",
+      "name": "Vikram Rao",
+      "membership_tier": "Priority",
+      "member_since": "2024-04-30",
+      "refunds_last_12m": 1,
+      "flags": []
+    },
+    {
+      "customer_id": "8820",
+      "name": "Aditi Das",
+      "membership_tier": "Basic",
+      "member_since": "2024-07-25",
+      "refunds_last_12m": 0,
+      "flags": []
+    },
+    {
+      "customer_id": "8821",
+      "name": "Rohan Bose",
+      "membership_tier": "Basic",
+      "member_since": "2025-06-04",
+      "refunds_last_12m": 0,
+      "flags": []
+    },
+    {
+      "customer_id": "8822",
+      "name": "Vikram Chawla",
+      "membership_tier": "Priority",
+      "member_since": "2025-01-09",
+      "refunds_last_12m": 4,
+      "flags": []
+    },
+    {
+      "customer_id": "8823",
+      "name": "Aditi Menon",
+      "membership_tier": "Basic",
+      "member_since": "2025-01-20",
+      "refunds_last_12m": 1,
+      "flags": []
+    },
+    {
+      "customer_id": "8824",
+      "name": "Vikram Menon",
+      "membership_tier": "Basic",
+      "member_since": "2025-04-04",
+      "refunds_last_12m": 0,
+      "flags": []
+    },
+    {
+      "customer_id": "8825",
+      "name": "Tarun Gupta",
+      "membership_tier": "Basic",
+      "member_since": "2024-03-31",
+      "refunds_last_12m": 0,
+      "flags": []
+    },
+    {
+      "customer_id": "8826",
+      "name": "Sana Gupta",
+      "membership_tier": "Basic",
+      "member_since": "2023-08-10",
+      "refunds_last_12m": 2,
+      "flags": []
+    },
+    {
+      "customer_id": "8827",
+      "name": "Aditi Menon",
+      "membership_tier": "Premium",
+      "member_since": "2025-08-23",
+      "refunds_last_12m": 1,
+      "flags": []
+    },
+    {
+      "customer_id": "8828",
+      "name": "Arjun Chawla",
+      "membership_tier": "Premium",
+      "member_since": "2023-12-05",
+      "refunds_last_12m": 2,
+      "flags": []
+    },
+    {
+      "customer_id": "8829",
+      "name": "Ananya Menon",
+      "membership_tier": "Basic",
+      "member_since": "2026-04-27",
+      "refunds_last_12m": 1,
+      "flags": []
+    },
+    {
+      "customer_id": "8830",
+      "name": "Zoya Fernandes",
+      "membership_tier": "Priority",
+      "member_since": "2024-05-13",
+      "refunds_last_12m": 0,
+      "flags": []
+    },
+    {
+      "customer_id": "8831",
+      "name": "Leela Gupta",
+      "membership_tier": "Priority",
+      "member_since": "2024-05-14",
+      "refunds_last_12m": 0,
+      "flags": []
+    },
+    {
+      "customer_id": "8832",
+      "name": "Meera Iyer",
+      "membership_tier": "Priority",
+      "member_since": "2023-06-17",
+      "refunds_last_12m": 1,
+      "flags": []
+    },
+    {
+      "customer_id": "8833",
+      "name": "Rohan Nair",
+      "membership_tier": "Basic",
+      "member_since": "2025-06-16",
+      "refunds_last_12m": 2,
+      "flags": []
+    },
+    {
+      "customer_id": "8834",
+      "name": "Rohan Chawla",
+      "membership_tier": "Basic",
+      "member_since": "2025-03-05",
+      "refunds_last_12m": 0,
+      "flags": [
+        "fraud_open"
+      ]
+    },
+    {
+      "customer_id": "8835",
+      "name": "Dev Das",
+      "membership_tier": "Basic",
+      "member_since": "2025-09-19",
+      "refunds_last_12m": 0,
+      "flags": []
+    },
+    {
+      "customer_id": "8836",
+      "name": "Rohan Menon",
+      "membership_tier": "Priority",
+      "member_since": "2026-03-17",
+      "refunds_last_12m": 1,
+      "flags": []
+    },
+    {
+      "customer_id": "8837",
+      "name": "Vikram Bose",
+      "membership_tier": "Premium",
+      "member_since": "2026-04-27",
+      "refunds_last_12m": 1,
+      "flags": []
+    },
+    {
+      "customer_id": "8838",
+      "name": "Ananya Menon",
+      "membership_tier": "Basic",
+      "member_since": "2024-04-26",
+      "refunds_last_12m": 1,
+      "flags": []
+    },
+    {
+      "customer_id": "8839",
+      "name": "Vikram Bose",
+      "membership_tier": "Basic",
+      "member_since": "2025-03-18",
+      "refunds_last_12m": 1,
+      "flags": []
+    }
+  ],
+  "orders": [
+    {
+      "order_id": "NW-000-0",
+      "customer_id": "8800",
+      "value": 27000.0,
+      "delivered_on": "2026-08-24",
+      "category": "gift_card",
+      "damaged_reported": true
+    },
+    {
+      "order_id": "NW-000-1",
+      "customer_id": "8800",
+      "value": 41000.0,
+      "delivered_on": "2026-04-14",
+      "category": "home",
+      "damaged_reported": true
+    },
+    {
+      "order_id": "NW-001-0",
+      "customer_id": "8801",
+      "value": 18000.0,
+      "delivered_on": "2026-08-13",
+      "category": "apparel",
+      "damaged_reported": false
+    },
+    {
+      "order_id": "NW-001-1",
+      "customer_id": "8801",
+      "value": 58000.0,
+      "delivered_on": "2026-02-15",
+      "category": "gift_card",
+      "damaged_reported": false
+    },
+    {
+      "order_id": "NW-001-2",
+      "customer_id": "8801",
+      "value": 27000.0,
+      "delivered_on": "2026-03-12",
+      "category": "gift_card",
+      "damaged_reported": true
+    },
+    {
+      "order_id": "NW-002-0",
+      "customer_id": "8802",
+      "value": 18000.0,
+      "delivered_on": "2026-07-09",
+      "category": "perishable",
+      "damaged_reported": false
+    },
+    {
+      "order_id": "NW-002-1",
+      "customer_id": "8802",
+      "value": 58000.0,
+      "delivered_on": "2026-02-10",
+      "category": "apparel",
+      "damaged_reported": false
+    },
+    {
+      "order_id": "NW-003-0",
+      "customer_id": "8803",
+      "value": 4800.0,
+      "delivered_on": "2026-05-18",
+      "category": "perishable",
+      "damaged_reported": true
+    },
+    {
+      "order_id": "NW-003-1",
+      "customer_id": "8803",
+      "value": 4800.0,
+      "delivered_on": "2026-05-07",
+      "category": "gift_card",
+      "damaged_reported": false
+    },
+    {
+      "order_id": "NW-004-0",
+      "customer_id": "8804",
+      "value": 41000.0,
+      "delivered_on": "2026-06-25",
+      "category": "home",
+      "damaged_reported": false
+    },
+    {
+      "order_id": "NW-004-1",
+      "customer_id": "8804",
+      "value": 41000.0,
+      "delivered_on": "2026-04-28",
+      "category": "home",
+      "damaged_reported": false
+    },
+    {
+      "order_id": "NW-005-0",
+      "customer_id": "8805",
+      "value": 58000.0,
+      "delivered_on": "2026-05-03",
+      "category": "perishable",
+      "damaged_reported": false
+    },
+    {
+      "order_id": "NW-006-0",
+      "customer_id": "8806",
+      "value": 18000.0,
+      "delivered_on": "2026-07-27",
+      "category": "perishable",
+      "damaged_reported": false
+    },
+    {
+      "order_id": "NW-006-1",
+      "customer_id": "8806",
+      "value": 27000.0,
+      "delivered_on": "2026-02-08",
+      "category": "perishable",
+      "damaged_reported": true
+    },
+    {
+      "order_id": "NW-006-2",
+      "customer_id": "8806",
+      "value": 1200.0,
+      "delivered_on": "2026-08-13",
+      "category": "home",
+      "damaged_reported": true
+    },
+    {
+      "order_id": "NW-007-0",
+      "customer_id": "8807",
+      "value": 41000.0,
+      "delivered_on": "2026-06-17",
+      "category": "perishable",
+      "damaged_reported": false
+    },
+    {
+      "order_id": "NW-007-1",
+      "customer_id": "8807",
+      "value": 58000.0,
+      "delivered_on": "2026-02-09",
+      "category": "gift_card",
+      "damaged_reported": false
+    },
+    {
+      "order_id": "NW-007-2",
+      "customer_id": "8807",
+      "value": 18000.0,
+      "delivered_on": "2026-02-25",
+      "category": "perishable",
+      "damaged_reported": false
+    },
+    {
+      "order_id": "NW-008-0",
+      "customer_id": "8808",
+      "value": 1200.0,
+      "delivered_on": "2026-07-31",
+      "category": "gift_card",
+      "damaged_reported": false
+    },
+    {
+      "order_id": "NW-008-1",
+      "customer_id": "8808",
+      "value": 4800.0,
+      "delivered_on": "2026-03-02",
+      "category": "perishable",
+      "damaged_reported": false
+    },
+    {
+      "order_id": "NW-009-0",
+      "customer_id": "8809",
+      "value": 27000.0,
+      "delivered_on": "2026-02-15",
+      "category": "electronics",
+      "damaged_reported": false
+    },
+    {
+      "order_id": "NW-009-1",
+      "customer_id": "8809",
+      "value": 4800.0,
+      "delivered_on": "2026-06-20",
+      "category": "apparel",
+      "damaged_reported": false
+    },
+    {
+      "order_id": "NW-009-2",
+      "customer_id": "8809",
+      "value": 4800.0,
+      "delivered_on": "2026-05-09",
+      "category": "perishable",
+      "damaged_reported": false
+    },
+    {
+      "order_id": "NW-010-0",
+      "customer_id": "8810",
+      "value": 4800.0,
+      "delivered_on": "2026-03-15",
+      "category": "electronics",
+      "damaged_reported": false
+    },
+    {
+      "order_id": "NW-010-1",
+      "customer_id": "8810",
+      "value": 58000.0,
+      "delivered_on": "2026-06-04",
+      "category": "perishable",
+      "damaged_reported": false
+    },
+    {
+      "order_id": "NW-010-2",
+      "customer_id": "8810",
+      "value": 1200.0,
+      "delivered_on": "2026-03-23",
+      "category": "gift_card",
+      "damaged_reported": false
+    },
+    {
+      "order_id": "NW-011-0",
+      "customer_id": "8811",
+      "value": 58000.0,
+      "delivered_on": "2026-04-28",
+      "category": "electronics",
+      "damaged_reported": false
+    },
+    {
+      "order_id": "NW-011-1",
+      "customer_id": "8811",
+      "value": 27000.0,
+      "delivered_on": "2026-08-22",
+      "category": "apparel",
+      "damaged_reported": false
+    },
+    {
+      "order_id": "NW-012-0",
+      "customer_id": "8812",
+      "value": 41000.0,
+      "delivered_on": "2026-02-24",
+      "category": "electronics",
+      "damaged_reported": true
+    },
+    {
+      "order_id": "NW-012-1",
+      "customer_id": "8812",
+      "value": 58000.0,
+      "delivered_on": "2026-04-18",
+      "category": "perishable",
+      "damaged_reported": false
+    },
+    {
+      "order_id": "NW-012-2",
+      "customer_id": "8812",
+      "value": 27000.0,
+      "delivered_on": "2026-02-17",
+      "category": "home",
+      "damaged_reported": true
+    },
+    {
+      "order_id": "NW-013-0",
+      "customer_id": "8813",
+      "value": 9500.0,
+      "delivered_on": "2026-06-10",
+      "category": "apparel",
+      "damaged_reported": true
+    },
+    {
+      "order_id": "NW-013-1",
+      "customer_id": "8813",
+      "value": 58000.0,
+      "delivered_on": "2026-05-05",
+      "category": "apparel",
+      "damaged_reported": false
+    },
+    {
+      "order_id": "NW-013-2",
+      "customer_id": "8813",
+      "value": 41000.0,
+      "delivered_on": "2026-07-19",
+      "category": "perishable",
+      "damaged_reported": false
+    },
+    {
+      "order_id": "NW-014-0",
+      "customer_id": "8814",
+      "value": 18000.0,
+      "delivered_on": "2026-05-02",
+      "category": "electronics",
+      "damaged_reported": false
+    },
+    {
+      "order_id": "NW-014-1",
+      "customer_id": "8814",
+      "value": 27000.0,
+      "delivered_on": "2026-08-02",
+      "category": "gift_card",
+      "damaged_reported": false
+    },
+    {
+      "order_id": "NW-014-2",
+      "customer_id": "8814",
+      "value": 58000.0,
+      "delivered_on": "2026-05-26",
+      "category": "electronics",
+      "damaged_reported": false
+    },
+    {
+      "order_id": "NW-015-0",
+      "customer_id": "8815",
+      "value": 41000.0,
+      "delivered_on": "2026-07-11",
+      "category": "perishable",
+      "damaged_reported": false
+    },
+    {
+      "order_id": "NW-015-1",
+      "customer_id": "8815",
+      "value": 1200.0,
+      "delivered_on": "2026-02-27",
+      "category": "apparel",
+      "damaged_reported": false
+    },
+    {
+      "order_id": "NW-015-2",
+      "customer_id": "8815",
+      "value": 18000.0,
+      "delivered_on": "2026-04-22",
+      "category": "apparel",
+      "damaged_reported": false
+    },
+    {
+      "order_id": "NW-016-0",
+      "customer_id": "8816",
+      "value": 18000.0,
+      "delivered_on": "2026-08-20",
+      "category": "home",
+      "damaged_reported": true
+    },
+    {
+      "order_id": "NW-016-1",
+      "customer_id": "8816",
+      "value": 4800.0,
+      "delivered_on": "2026-07-09",
+      "category": "perishable",
+      "damaged_reported": false
+    },
+    {
+      "order_id": "NW-017-0",
+      "customer_id": "8817",
+      "value": 9500.0,
+      "delivered_on": "2026-03-30",
+      "category": "apparel",
+      "damaged_reported": true
+    },
+    {
+      "order_id": "NW-017-1",
+      "customer_id": "8817",
+      "value": 9500.0,
+      "delivered_on": "2026-08-21",
+      "category": "perishable",
+      "damaged_reported": false
+    },
+    {
+      "order_id": "NW-017-2",
+      "customer_id": "8817",
+      "value": 4800.0,
+      "delivered_on": "2026-06-24",
+      "category": "gift_card",
+      "damaged_reported": true
+    },
+    {
+      "order_id": "NW-018-0",
+      "customer_id": "8818",
+      "value": 58000.0,
+      "delivered_on": "2026-05-07",
+      "category": "perishable",
+      "damaged_reported": false
+    },
+    {
+      "order_id": "NW-018-1",
+      "customer_id": "8818",
+      "value": 41000.0,
+      "delivered_on": "2026-06-03",
+      "category": "electronics",
+      "damaged_reported": false
+    },
+    {
+      "order_id": "NW-019-0",
+      "customer_id": "8819",
+      "value": 4800.0,
+      "delivered_on": "2026-07-19",
+      "category": "perishable",
+      "damaged_reported": false
+    },
+    {
+      "order_id": "NW-020-0",
+      "customer_id": "8820",
+      "value": 41000.0,
+      "delivered_on": "2026-06-08",
+      "category": "perishable",
+      "damaged_reported": false
+    },
+    {
+      "order_id": "NW-021-0",
+      "customer_id": "8821",
+      "value": 9500.0,
+      "delivered_on": "2026-03-13",
+      "category": "perishable",
+      "damaged_reported": false
+    },
+    {
+      "order_id": "NW-021-1",
+      "customer_id": "8821",
+      "value": 41000.0,
+      "delivered_on": "2026-08-24",
+      "category": "perishable",
+      "damaged_reported": true
+    },
+    {
+      "order_id": "NW-021-2",
+      "customer_id": "8821",
+      "value": 41000.0,
+      "delivered_on": "2026-04-11",
+      "category": "gift_card",
+      "damaged_reported": false
+    },
+    {
+      "order_id": "NW-022-0",
+      "customer_id": "8822",
+      "value": 58000.0,
+      "delivered_on": "2026-02-25",
+      "category": "electronics",
+      "damaged_reported": true
+    },
+    {
+      "order_id": "NW-022-1",
+      "customer_id": "8822",
+      "value": 18000.0,
+      "delivered_on": "2026-03-03",
+      "category": "gift_card",
+      "damaged_reported": true
+    },
+    {
+      "order_id": "NW-023-0",
+      "customer_id": "8823",
+      "value": 58000.0,
+      "delivered_on": "2026-03-19",
+      "category": "gift_card",
+      "damaged_reported": false
+    },
+    {
+      "order_id": "NW-024-0",
+      "customer_id": "8824",
+      "value": 4800.0,
+      "delivered_on": "2026-05-04",
+      "category": "apparel",
+      "damaged_reported": false
+    },
+    {
+      "order_id": "NW-024-1",
+      "customer_id": "8824",
+      "value": 4800.0,
+      "delivered_on": "2026-02-24",
+      "category": "perishable",
+      "damaged_reported": false
+    },
+    {
+      "order_id": "NW-025-0",
+      "customer_id": "8825",
+      "value": 1200.0,
+      "delivered_on": "2026-05-10",
+      "category": "gift_card",
+      "damaged_reported": false
+    },
+    {
+      "order_id": "NW-026-0",
+      "customer_id": "8826",
+      "value": 58000.0,
+      "delivered_on": "2026-04-03",
+      "category": "home",
+      "damaged_reported": true
+    },
+    {
+      "order_id": "NW-026-1",
+      "customer_id": "8826",
+      "value": 58000.0,
+      "delivered_on": "2026-05-02",
+      "category": "home",
+      "damaged_reported": true
+    },
+    {
+      "order_id": "NW-026-2",
+      "customer_id": "8826",
+      "value": 58000.0,
+      "delivered_on": "2026-06-05",
+      "category": "home",
+      "damaged_reported": false
+    },
+    {
+      "order_id": "NW-027-0",
+      "customer_id": "8827",
+      "value": 1200.0,
+      "delivered_on": "2026-08-13",
+      "category": "home",
+      "damaged_reported": false
+    },
+    {
+      "order_id": "NW-027-1",
+      "customer_id": "8827",
+      "value": 1200.0,
+      "delivered_on": "2026-04-04",
+      "category": "perishable",
+      "damaged_reported": false
+    },
+    {
+      "order_id": "NW-027-2",
+      "customer_id": "8827",
+      "value": 27000.0,
+      "delivered_on": "2026-06-05",
+      "category": "gift_card",
+      "damaged_reported": false
+    },
+    {
+      "order_id": "NW-028-0",
+      "customer_id": "8828",
+      "value": 4800.0,
+      "delivered_on": "2026-04-05",
+      "category": "home",
+      "damaged_reported": true
+    },
+    {
+      "order_id": "NW-028-1",
+      "customer_id": "8828",
+      "value": 4800.0,
+      "delivered_on": "2026-03-18",
+      "category": "electronics",
+      "damaged_reported": true
+    },
+    {
+      "order_id": "NW-028-2",
+      "customer_id": "8828",
+      "value": 41000.0,
+      "delivered_on": "2026-03-16",
+      "category": "home",
+      "damaged_reported": false
+    },
+    {
+      "order_id": "NW-029-0",
+      "customer_id": "8829",
+      "value": 18000.0,
+      "delivered_on": "2026-07-20",
+      "category": "home",
+      "damaged_reported": false
+    },
+    {
+      "order_id": "NW-029-1",
+      "customer_id": "8829",
+      "value": 9500.0,
+      "delivered_on": "2026-04-18",
+      "category": "home",
+      "damaged_reported": false
+    },
+    {
+      "order_id": "NW-029-2",
+      "customer_id": "8829",
+      "value": 58000.0,
+      "delivered_on": "2026-08-24",
+      "category": "electronics",
+      "damaged_reported": false
+    },
+    {
+      "order_id": "NW-030-0",
+      "customer_id": "8830",
+      "value": 4800.0,
+      "delivered_on": "2026-08-09",
+      "category": "apparel",
+      "damaged_reported": true
+    },
+    {
+      "order_id": "NW-030-1",
+      "customer_id": "8830",
+      "value": 27000.0,
+      "delivered_on": "2026-06-03",
+      "category": "perishable",
+      "damaged_reported": false
+    },
+    {
+      "order_id": "NW-030-2",
+      "customer_id": "8830",
+      "value": 4800.0,
+      "delivered_on": "2026-04-23",
+      "category": "electronics",
+      "damaged_reported": true
+    },
+    {
+      "order_id": "NW-031-0",
+      "customer_id": "8831",
+      "value": 18000.0,
+      "delivered_on": "2026-03-03",
+      "category": "home",
+      "damaged_reported": false
+    },
+    {
+      "order_id": "NW-032-0",
+      "customer_id": "8832",
+      "value": 18000.0,
+      "delivered_on": "2026-08-20",
+      "category": "home",
+      "damaged_reported": false
+    },
+    {
+      "order_id": "NW-032-1",
+      "customer_id": "8832",
+      "value": 27000.0,
+      "delivered_on": "2026-03-05",
+      "category": "apparel",
+      "damaged_reported": false
+    },
+    {
+      "order_id": "NW-033-0",
+      "customer_id": "8833",
+      "value": 41000.0,
+      "delivered_on": "2026-03-12",
+      "category": "apparel",
+      "damaged_reported": false
+    },
+    {
+      "order_id": "NW-033-1",
+      "customer_id": "8833",
+      "value": 41000.0,
+      "delivered_on": "2026-02-21",
+      "category": "home",
+      "damaged_reported": false
+    },
+    {
+      "order_id": "NW-034-0",
+      "customer_id": "8834",
+      "value": 1200.0,
+      "delivered_on": "2026-08-02",
+      "category": "perishable",
+      "damaged_reported": false
+    },
+    {
+      "order_id": "NW-035-0",
+      "customer_id": "8835",
+      "value": 41000.0,
+      "delivered_on": "2026-07-06",
+      "category": "gift_card",
+      "damaged_reported": false
+    },
+    {
+      "order_id": "NW-035-1",
+      "customer_id": "8835",
+      "value": 41000.0,
+      "delivered_on": "2026-07-01",
+      "category": "apparel",
+      "damaged_reported": false
+    },
+    {
+      "order_id": "NW-035-2",
+      "customer_id": "8835",
+      "value": 58000.0,
+      "delivered_on": "2026-05-23",
+      "category": "electronics",
+      "damaged_reported": false
+    },
+    {
+      "order_id": "NW-036-0",
+      "customer_id": "8836",
+      "value": 58000.0,
+      "delivered_on": "2026-03-15",
+      "category": "perishable",
+      "damaged_reported": false
+    },
+    {
+      "order_id": "NW-037-0",
+      "customer_id": "8837",
+      "value": 1200.0,
+      "delivered_on": "2026-07-22",
+      "category": "perishable",
+      "damaged_reported": false
+    },
+    {
+      "order_id": "NW-037-1",
+      "customer_id": "8837",
+      "value": 1200.0,
+      "delivered_on": "2026-05-08",
+      "category": "apparel",
+      "damaged_reported": false
+    },
+    {
+      "order_id": "NW-037-2",
+      "customer_id": "8837",
+      "value": 9500.0,
+      "delivered_on": "2026-08-11",
+      "category": "home",
+      "damaged_reported": true
+    },
+    {
+      "order_id": "NW-038-0",
+      "customer_id": "8838",
+      "value": 41000.0,
+      "delivered_on": "2026-05-29",
+      "category": "gift_card",
+      "damaged_reported": false
+    },
+    {
+      "order_id": "NW-038-1",
+      "customer_id": "8838",
+      "value": 9500.0,
+      "delivered_on": "2026-02-27",
+      "category": "home",
+      "damaged_reported": false
+    },
+    {
+      "order_id": "NW-039-0",
+      "customer_id": "8839",
+      "value": 18000.0,
+      "delivered_on": "2026-08-15",
+      "category": "home",
+      "damaged_reported": false
+    },
+    {
+      "order_id": "NW-039-1",
+      "customer_id": "8839",
+      "value": 1200.0,
+      "delivered_on": "2026-06-25",
+      "category": "home",
+      "damaged_reported": false
+    },
+    {
+      "order_id": "NW-039-2",
+      "customer_id": "8839",
+      "value": 1200.0,
+      "delivered_on": "2026-03-11",
+      "category": "gift_card",
+      "damaged_reported": true
+    }
+  ]
+}

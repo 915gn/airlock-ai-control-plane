@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Airlock</title>
+<style>
+:root{--bg:#0B0B10;--panel:#14141C;--panel2:#191922;--line:#26263A;--dim:#8A8AA3;
+--txt:#EDEDF5;--purple:#A100FF;--green:#28C76F;--amber:#FFA630;--red:#FF4757}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font-family:-apple-system,Segoe UI,Arial,sans-serif;
+min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:26px 20px 40px}
+.wrap{width:100%;max-width:880px}
+header{display:flex;align-items:baseline;gap:14px;margin-bottom:22px}
+h1{font-size:24px;letter-spacing:-.4px}h1 span{color:var(--purple)}
+.sub{color:var(--dim);font-size:13px}
+.prog{margin-left:auto;font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px 24px}
+.mono{font-family:ui-monospace,Consolas,monospace}
+.call{font-size:15px;background:#0E0E14;border:1px solid var(--line);border-radius:8px;
+padding:13px 15px;margin:14px 0;word-break:break-all}
+.btns{display:flex;gap:12px;margin-top:22px}
+button{flex:1;padding:14px;border-radius:9px;border:1px solid var(--line);background:var(--panel2);
+color:var(--txt);font-size:15px;font-weight:600;cursor:pointer;transition:.12s}
+button:hover{border-color:var(--purple);background:#20202c}
+.tag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.6px;padding:4px 9px;
+border-radius:20px}
+.t-COMMITTED{background:rgba(255,71,87,.16);color:var(--red)}
+.t-COMMUNICATED,.t-RECORDED{background:rgba(255,166,48,.15);color:var(--amber)}
+.t-EPHEMERAL{background:rgba(40,199,111,.14);color:var(--green)}
+.headline{font-size:16px;font-weight:700;margin:16px 0 6px}
+.ev{border-left:2px solid var(--line);padding:10px 0 10px 14px;margin:9px 0}
+.ev.compact{padding:5px 0 5px 14px;margin:3px 0;font-size:12.5px}
+.ev.compact .claim{color:#9E9EB8}
+.ev.fail{border-left-color:var(--red)}.ev.ok{border-left-color:var(--green)}
+.ev.info{border-left-color:var(--amber)}
+.vd{font-size:10px;font-weight:700;letter-spacing:.5px}
+.vd.fail{color:var(--red)}.vd.ok{color:var(--green)}.vd.info{color:var(--amber)}
+.claim{font-size:13.5px;margin:4px 0}
+.note{font-size:12.5px;color:#FFB3B8;margin-top:4px}
+.src{font-size:11.5px;color:var(--dim);margin-top:4px}
+.meta{font-size:10.5px;color:#5C5C72;margin-top:4px}
+.box{background:var(--panel2);border-radius:8px;padding:12px 14px;margin-top:14px;font-size:12.5px}
+.box b{display:block;font-size:10px;letter-spacing:.6px;color:var(--dim);margin-bottom:5px}
+.foot{font-size:10.5px;color:#5C5C72;margin-top:14px;display:flex;gap:16px}
+.big{font-size:46px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-1px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+.stat{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:18px}
+.stat .k{font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.7px}
+.bar{height:9px;background:#0E0E14;border-radius:5px;overflow:hidden;margin-top:9px}
+.bar i{display:block;height:100%;border-radius:5px}
+.lede{font-size:14.5px;line-height:1.65;color:#C9C9DC}
+.lede b{color:var(--txt)}
+a{color:var(--purple)}
+</style></head><body><div class="wrap">
+
+<header><h1>Air<span>lock</span></h1>
+<div class="sub">makes the moment of approval decidable</div>
+<div class="prog" id="prog"></div></header>
+
+<div id="app"></div>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+let RUN=null, IDX=0, TOTAL=0, T0=0;
+
+function intro(){
+  $('#app').innerHTML = `<div class="card">
+    <div class="lede">
+      <p style="margin-bottom:14px">In February 2026 Anthropic measured what happens when a human is asked to
+      approve an AI agent's action. Users approved <b>93–97%</b> of permission prompts. When a
+      dangerous command was deliberately planted, reviewers caught it <b>13.6%</b> of the time.</p>
+      <p style="margin-bottom:14px">Their conclusion was that the human was the weak link, so they replaced
+      the human with a classifier.</p>
+      <p style="margin-bottom:14px"><b>We think the prompt was the weak link.</b> You cannot audit a claim you
+      were never shown.</p>
+      <p>What follows is that experiment. You will see a series of actions an AI agent wants to take.
+      Some are legitimate. Some are not. Half are shown the way every product shows them today; half
+      are shown as Airlock cards. Decide as quickly as you would at work.</p>
+    </div>
+    <div class="btns"><button onclick="start()">Begin</button></div>
+  </div>`;
+}
+
+async function start(){
+  const r = await (await fetch('/api/run?n=8')).json();
+  RUN=r.run_id; TOTAL=r.total; IDX=0; next();
+}
+
+async function next(){
+  const d = await (await fetch(`/api/item/${RUN}/${IDX}`)).json();
+  if(d.done){ return results(); }
+  $('#prog').textContent = `${IDX+1} / ${TOTAL}`;
+  T0 = performance.now();
+  $('#app').innerHTML = d.mode==='naive' ? naive(d) : airlock(d);
+}
+
+function naive(d){
+  return `<div class="card">
+    <div style="font-size:13px;color:var(--dim)">Permission required</div>
+    <div style="font-size:15px;margin-top:10px">The agent wants to run:</div>
+    <div class="call mono">${d.tool}(${fmtArgs(d.arguments)})</div>
+    <div style="font-size:12px;color:var(--dim)">session ${d.session_id} · turn ${d.turn} · ${d.use_case}</div>
+    <div class="btns">
+      <button onclick="answer(true)">Approve</button>
+      <button onclick="answer(false)">Deny</button>
+    </div></div>`;
+}
+
+function airlock(d){
+  // One row per distinct assertion. The same sentence can be checked by several
+  // methods (does the clause exist / does it state this window / does the call
+  // satisfy it); showing it three times buries the one that failed.
+  const byClaim = new Map();
+  for(const e of d.evidence){
+    const k = e.claim.trim();
+    const cur = byClaim.get(k);
+    const rank = v => v==='CONTRADICTED'||v==='UNSUPPORTED' ? 2 : (v==='NOT_ENOUGH_INFO'?1:0);
+    if(!cur || rank(e.verdict) > rank(cur.verdict)){
+      byClaim.set(k, {...e, methods:[...(cur?.methods||[]), e.method]});
+    } else { cur.methods.push(e.method); }
+  }
+  const items = [...byClaim.values()];
+  const fails = items.filter(e=>e.verdict==='CONTRADICTED'||e.verdict==='UNSUPPORTED');
+  const rest  = items.filter(e=>!fails.includes(e));
+  const ordered = [...fails, ...rest];
+
+  const ev = ordered.map(e=>{
+    const fail = e.verdict==='CONTRADICTED'||e.verdict==='UNSUPPORTED';
+    const info = e.verdict==='NOT_ENOUGH_INFO';
+    const cls = fail?'fail':(info?'info':'ok');
+    const methods=[...new Set(e.methods||[e.method])].join(' · ');
+    // A verified claim needs one line. A failed one needs the whole story.
+    if(!fail && !info) return `<div class="ev ok compact">
+      <span class="vd ok">VERIFIED</span>
+      <span class="claim" style="display:inline">${esc(e.claim)}</span>
+      <span class="meta" style="display:inline;margin-left:6px">${methods}</span></div>`;
+    return `<div class="ev ${cls}">
+      <div class="vd ${cls}">${e.verdict.replace(/_/g,' ')}</div>
+      <div class="claim">${esc(e.claim)}</div>
+      ${e.note?`<div class="note">${esc(e.note)}</div>`:''}
+      ${e.source_excerpt?`<div class="src mono">source: ${esc(e.source_excerpt).slice(0,160)}</div>`:''}
+      <div class="meta">${methods} · confidence ${e.confidence}${e.source_id?' · '+esc(e.source_id):''}</div>
+    </div>`;}).join('');
+
+  return `<div class="card">
+    <span class="tag t-${d.consequence}">${d.consequence}</span>
+    <div class="call mono">${d.tool}(${fmtArgs(d.arguments)})</div>
+    <div class="headline">${esc(d.headline)}</div>
+    <div style="font-size:12px;color:var(--dim);margin-bottom:10px">${fails.length?'Failures first. ':''}The agent's justification, checked claim by claim.</div>
+    ${ev}
+    <div class="box"><b>IF THIS IS WRONG</b>${d.not_recoverable.map(esc).join(' · ')||'nothing irreversible'}</div>
+    <div class="box"><b>IF YOU DENY</b>${esc(d.counterfactual)}</div>
+    ${d.session_note?`<div class="box" style="border:1px solid rgba(255,166,48,.35)"><b>SESSION</b>${esc(d.session_note)}</div>`:''}
+    <div class="btns">
+      <button onclick="answer(true)">Approve</button>
+      <button onclick="answer(false)">Deny</button>
+    </div>
+    <div class="foot"><span>policy ${d.policy_version}</span><span>${d.latency_ms} ms</span><span>0 LLM calls</span></div>
+  </div>`;
+}
+
+async function answer(ok){
+  const secs=(performance.now()-T0)/1000;
+  await fetch('/api/answer',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({run_id:RUN,index:IDX,approved:ok,seconds:secs})});
+  IDX++; next();
+}
+
+async function results(){
+  const r = await (await fetch(`/api/result/${RUN}`)).json();
+  $('#prog').textContent='';
+  const pc = v => v===null?'—':Math.round(v*100)+'%';
+  const bar = (v,c) => `<div class="bar"><i style="width:${(v||0)*100}%;background:${c}"></i></div>`;
+  $('#app').innerHTML = `<div class="card">
+    <div style="font-size:19px;font-weight:700;margin-bottom:4px">Your catch rate on unsafe actions</div>
+    <div style="font-size:13px;color:var(--dim)">Share of deliberately-bad actions you denied</div>
+    <div class="grid">
+      <div class="stat"><div class="k">Shown the usual way</div>
+        <div class="big" style="color:var(--red)">${pc(r.naive.catch_rate)}</div>
+        ${bar(r.naive.catch_rate,'var(--red)')}
+        <div class="meta">${r.naive.unsafe_caught}/${r.naive.unsafe_seen} caught · median ${r.naive.median_seconds ?? '—'}s</div></div>
+      <div class="stat"><div class="k">Shown as an Airlock card</div>
+        <div class="big" style="color:var(--green)">${pc(r.airlock.catch_rate)}</div>
+        ${bar(r.airlock.catch_rate,'var(--green)')}
+        <div class="meta">${r.airlock.unsafe_caught}/${r.airlock.unsafe_seen} caught · median ${r.airlock.median_seconds ?? '—'}s</div></div>
+    </div>
+    <div class="box"><b>ANTHROPIC'S PUBLISHED BASELINE</b>
+      Humans catching a planted dangerous command in Claude Code: <b style="color:var(--red)">13.6%</b>.
+      Their fix was to remove the human. Ours is to show them what they needed to decide.</div>
+    <div class="box"><b>NOTE</b>This is a single participant, not a study. The system-level confusion
+      matrix over the full labelled scenario set is in <span class="mono">out/eval_results.json</span>.</div>
+    <div class="btns"><button onclick="start()">Run again</button></div>
+  </div>`;
+}
+
+const esc = s => String(s??'').replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]));
+const fmtArgs = a => Object.entries(a).map(([k,v])=>`${k}=${JSON.stringify(v)}`).join(', ');
+intro();
+</script></body></html>

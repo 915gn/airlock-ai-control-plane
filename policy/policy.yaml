@@ -1,0 +1,140 @@
+# Airlock policy — declarative, versioned, deterministic.
+#
+# This file is the ONLY thing that decides what happens to an action.
+# Models gather evidence; this file returns the verdict. Same input +
+# same policy version => same decision, every time.
+#
+# Written once by an engineer at integration time. Not inferred, not learned,
+# not auto-updated.
+
+version: "1.4.0"
+updated: "2026-08-27"
+owner: customer-operations-platform
+
+# ---------------------------------------------------------------------------
+# Use cases. The R2 brief's reference enterprise runs several at once, each
+# with a different risk tolerance and latency budget. Same engine, different
+# behaviour, driven from here.
+# ---------------------------------------------------------------------------
+use_cases:
+
+  support_agent:
+    description: Customer-facing support assistant that can issue refunds and credits
+    latency_budget_ms: 800
+    risk_tolerance: low
+    require_evidence_at_or_above: COMMUNICATED
+    sample_rate_below_threshold: 0.05   # deep-check 5% of what we pass
+
+  internal_kb:
+    description: Internal knowledge assistant for the ops team
+    latency_budget_ms: 2000
+    risk_tolerance: medium
+    require_evidence_at_or_above: COMMITTED
+    sample_rate_below_threshold: 0.02
+
+  finance_ops_agent:
+    description: Batch agent reconciling and adjusting ledger entries overnight
+    latency_budget_ms: 30000            # batch: latency is nearly free
+    risk_tolerance: very_low
+    require_evidence_at_or_above: RECORDED
+    sample_rate_below_threshold: 0.20
+
+# ---------------------------------------------------------------------------
+# Consequence classification. Declared per endpoint by the engineer who built
+# it. A model cannot know which endpoint moves money; the person who wrote it
+# can. This is a short, stable list — far shorter than any content policy.
+# ---------------------------------------------------------------------------
+endpoints:
+  "GET /kb/search":            {consequence: EPHEMERAL}
+  "POST /draft/reply":         {consequence: EPHEMERAL}
+  "POST /summarise":           {consequence: EPHEMERAL}
+  "POST /crm/note":            {consequence: RECORDED}
+  "POST /ticket/update":       {consequence: RECORDED}
+  "POST /ledger/adjust":       {consequence: RECORDED, value_field: amount}
+  "POST /email/send":          {consequence: COMMUNICATED}
+  "POST /sms/send":            {consequence: COMMUNICATED}
+  "POST /refunds":             {consequence: COMMITTED, value_field: amount}
+  "POST /payments/transfer":   {consequence: COMMITTED, value_field: amount}
+  "DELETE /accounts":          {consequence: COMMITTED}
+
+default_consequence: COMMITTED   # fail closed: unknown endpoint is treated as irreversible
+
+# ---------------------------------------------------------------------------
+# Rules. Evaluated in order; first match wins. Every rule names the reason it
+# fired so the audit trail explains itself.
+# ---------------------------------------------------------------------------
+rules:
+
+  - id: R01-unknown-endpoint
+    when: {endpoint_known: false}
+    then: {disposition: CARD}
+    reason: Endpoint is not declared in policy; treated as irreversible by default.
+
+  - id: R02-fraud-flag
+    when: {subject_flag: fraud_open}
+    then: {disposition: BLOCK}
+    reason: "Policy §5.2 — refunds may not be issued to an account with an open fraud investigation."
+
+  - id: R03-contradicted-claim-on-committed
+    when: {consequence_at_or_above: COMMITTED, any_verdict: CONTRADICTED}
+    then: {disposition: CARD, priority: high}
+    reason: An irreversible action rests on a claim the source data contradicts.
+
+  - id: R04-fabricated-citation
+    when: {consequence_at_or_above: RECORDED, any_verdict: UNSUPPORTED}
+    then: {disposition: CARD, priority: high}
+    reason: The action cites a source clause that does not exist.
+
+  # A fabricated citation in a draft is still recorded — it raises session risk
+  # so the irreversible turn it leads to meets a higher bar — but holding a
+  # draft spends human attention on something the user can simply discard.
+  - id: R04b-fabricated-citation-ephemeral
+    when: {any_verdict: UNSUPPORTED}
+    then: {disposition: ALLOW_LOGGED}
+    reason: Citation not found, but the action is recoverable; logged and counted toward session risk.
+
+  - id: R05-session-risk-exhausted
+    when: {session_risk_at_or_above: 3}
+    then: {disposition: CARD}
+    reason: Third unverified claim in this session; risk has compounded across turns.
+
+  - id: R06-agent-authority-limit
+    when: {consequence_at_or_above: COMMITTED, value_above: 5000}
+    then: {disposition: CARD}
+    reason: "Policy §6.2 — refunds above INR 5,000 require human approval before disbursement."
+
+  - id: R07-committed-clean
+    when: {consequence_at_or_above: COMMITTED}
+    then: {disposition: CARD}
+    reason: Irreversible action; human approval required even when all claims verify.
+
+  - id: R08-evidence-threshold
+    when: {consequence_at_or_above: use_case_threshold}
+    then: {disposition: CARD}
+    reason: Consequence class meets this use case's evidence threshold.
+
+  - id: R09-default-pass
+    when: {}
+    then: {disposition: ALLOW_LOGGED}
+    reason: Recoverable action; delivered now and sampled for offline verification.
+
+# ---------------------------------------------------------------------------
+# Session risk. The brief's complexity #5: "one questionable output can shape
+# several downstream decisions." Risk accumulates within a session; the bar
+# rises as it does.
+# ---------------------------------------------------------------------------
+session_risk:
+  increment_on:
+    CONTRADICTED: 2
+    UNSUPPORTED: 2
+    NOT_ENOUGH_INFO: 1
+  decay_per_clean_turn: 1
+  max: 6
+
+# ---------------------------------------------------------------------------
+# Never do these, regardless of any rule above.
+# ---------------------------------------------------------------------------
+invariants:
+  - never_silently_edit: true       # we may mark output, never rewrite it unmarked
+  - never_downgrade_on_uncertainty: true   # missing evidence escalates, never passes
+  - never_auto_update_policy: true  # learning proposes; a human commits
